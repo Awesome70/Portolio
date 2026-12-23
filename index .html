@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aesthetic Portfolio</title>
+  <style>
+    /* --- CSS Variables & Reset --- */
+    :root {
+      --bg: #09090b;
+      --text-main: #fafafe;
+      --text-muted: #a1a1aa;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      
+      /* Default Theme (Violet) */
+      --accent: #8b5cf6;
+      --accent-2: #3b82f6;
+    }
+
+    /* --- Accent Themes --- */
+    body.theme-emerald {
+      --accent: #10b981;
+      --accent-2: #059669;
+    }
+    body.theme-rose {
+      --accent: #f43f5e;
+      --accent-2: #e11d48;
+    }
+    body.theme-amber {
+      --accent: #f59e0b;
+      --accent-2: #d97706;
+    }
+
+    /* --- Integrated Light/White Theme --- */
+    body.theme-light {
+      --bg: #ffffff;
+      --text-main: #09090b;
+      --text-muted: #71717a;
+      --card-bg: rgba(0, 0, 0, 0.02);
+      --card-border: rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    /* --- Animated Bubbles Background --- */
+    #bubbles-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none; 
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: radial-gradient(circle at 30% 30%, var(--accent), transparent);
+      border-radius: 50%;
+      opacity: 0.3;
+      filter: blur(8px);
+      animation: floatUp 15s infinite ease-in;
+      transition: background 0.5s ease;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.4;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(50px) scale(1.2);
+      }
+      100% {
+        transform: translateY(-120vh) translateX(-50px) scale(0.8);
+        opacity: 0;
+      }
+    }
+
+    /* --- Navigation --- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.5rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(9, 9, 11, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--card-border);
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+
+    body.theme-light nav {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* --- Sections Global Hover Interaction --- */
+    section {
+      padding: 6rem 8%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      border-radius: 24px;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.5s ease;
+    }
+
+    /* Subtle lift behavior for entire sections on desktop hover */
+    @media (min-width: 901px) {
+      section:hover {
+        transform: translateY(-4px);
+        background-color: rgba(255, 255, 255, 0.01);
+      }
+      body.theme-light section:hover {
+        background-color: rgba(0, 0, 0, 0.005);
+      }
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      transition: transform 0.3s ease;
+    }
+    section:hover h2 {
+      transform: translateX(5px);
+    }
+
+    /* --- Hero Section --- */
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 8% 0 8%;
+      position: relative;
+    }
+
+    .hero-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 3rem;
+      z-index: 1;
+    }
+
+    .hero-text {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: all 0.5s ease;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2.5rem;
+      background: var(--text-main);
+      color: var(--bg);
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    body.theme-light .btn {
+      background: #09090b;
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(255, 255, 255, 0.15);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+    }
+
+    body.theme-light .btn:hover {
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-pic {
+      width: 100%;
+      max-width: 350px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--card-border);
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.05);
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s ease;
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.05) rotate(1deg);
+      border-color: var(--accent);
+    }
+
+    /* --- Grid & Cards --- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.01);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    body.theme-light .card:hover {
+      background: rgba(0, 0, 0, 0.03);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* --- Image Gallery Section --- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 1px solid var(--card-border);
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.5s ease, filter 0.3s ease;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.05) translateY(-5px);
+      border-color: var(--accent);
+      z-index: 2;
+    }
+
+    /* --- Formspree Native Contact Layout --- */
+    .formspree-container {
+      width: 100%;
+      max-width: 600px;
+      margin: 2rem auto 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 3rem;
+      border-radius: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+      text-align: left;
+    }
+
+    .formspree-container:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    body.theme-light .formspree-container {
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    body.theme-light .form-group input,
+    body.theme-light .form-group textarea {
+      background: rgba(0, 0, 0, 0.01);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+    }
+
+    .formspree-container .btn {
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    /* --- Project Showcase --- */
+    .sc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .sc-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .chip {
+      padding: 0.5rem 1.1rem;
+      border-radius: 50px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .chip span { opacity: 0.6; margin-left: 4px; font-weight: 500; }
+    .chip:hover { color: var(--text-main); border-color: var(--accent); transform: translateY(-2px); }
+    .chip.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #fff;
+    }
+    .sc-tools { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; }
+    .sc-search {
+      padding: 0.55rem 1.1rem;
+      border-radius: 50px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      outline: none;
+      min-width: 190px;
+      transition: border-color 0.3s ease;
+    }
+    .sc-search:focus { border-color: var(--accent); }
+    .sc-add-btn {
+      padding: 0.55rem 1.2rem;
+      border-radius: 50px;
+      border: 1px dashed var(--accent);
+      background: transparent;
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .sc-add-btn:hover { background: var(--accent); color: #fff; }
+
+    .sc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .sc-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      animation: scIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .sc-card:hover, .sc-card:focus-visible {
+      transform: translateY(-10px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      outline: none;
+    }
+    @keyframes scIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .sc-thumb {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+    }
+    .sc-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .sc-card:hover .sc-thumb img { transform: scale(1.08); }
+    .sc-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(9, 9, 11, 0.7);
+      color: #fff;
+      backdrop-filter: blur(8px);
+      z-index: 1;
+    }
+    .sc-type {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(9, 9, 11, 0.7);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      z-index: 1;
+    }
+    .sc-body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+    .sc-body h3 { font-size: 1.2rem; }
+    .sc-body p { color: var(--text-muted); font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .sc-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; }
+    .sc-tags span {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 50px;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+    }
+    .sc-empty { grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem 0; }
+
+    .sc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .sc-modal.open { display: flex; animation: scFade 0.3s ease; }
+    @keyframes scFade { from { opacity: 0; } to { opacity: 1; } }
+    .sc-dialog {
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+    .sc-stage { background: #000; display: flex; align-items: center; justify-content: center; min-height: 260px; border-radius: 24px 24px 0 0; overflow: hidden; }
+    .sc-stage img, .sc-stage video { max-width: 100%; max-height: 62vh; display: block; }
+    .sc-stage iframe { width: 100%; height: 62vh; border: 0; background: #fff; }
+    .sc-stage .sc-nolive { padding: 3rem; text-align: center; color: #fafafe; font-size: 4rem; }
+    .sc-info { padding: 1.6rem 2rem 2rem; }
+    .sc-info h3 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+    .sc-info .sc-meta { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .sc-info p { color: var(--text-muted); margin-bottom: 1.2rem; }
+    .sc-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .sc-actions .btn { padding: 0.6rem 1.6rem; font-size: 0.95rem; }
+    .sc-close, .sc-nav {
+      position: absolute;
+      z-index: 3;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(9, 9, 11, 0.75);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+    .sc-close:hover, .sc-nav:hover { transform: scale(1.12); background: var(--accent); }
+    .sc-close { top: 14px; right: 14px; }
+    .sc-nav.prev { left: 14px; top: 30vh; }
+    .sc-nav.next { right: 14px; top: 30vh; }
+
+    .sc-form { padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .sc-form h3 { font-size: 1.5rem; }
+    .sc-form small { color: var(--text-muted); }
+    .sc-form input, .sc-form textarea, .sc-form select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+    }
+    .sc-form select option { color: #09090b; }
+    .sc-form input:focus, .sc-form textarea:focus, .sc-form select:focus { border-color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .sc-info { padding: 1.2rem; }
+      .sc-stage iframe { height: 50vh; }
+      .sc-nav { display: none; }
+    }
+
+    /* --- Theme Switcher Widget --- */
+    .theme-switcher {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: rgba(9, 9, 11, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      padding: 0.6rem;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      z-index: 1000;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .theme-btn {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .color-violet { background: linear-gradient(135deg, #8b5cf6, #3b82f6); }
+    .color-emerald { background: linear-gradient(135deg, #10b981, #059669); }
+    .color-rose { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+    .color-amber { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+    .switcher-divider {
+      width: 1px;
+      height: 20px;
+      background-color: var(--card-border);
+    }
+
+    .toggle-mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: transform 0.2s ease;
+      padding: 0 0.2rem;
+    }
+    
+    .toggle-mode-btn:hover {
+      transform: scale(1.2);
+    }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 3rem 8%;
+      color: var(--text-muted);
+      border-top: 1px solid var(--card-border);
+    }
+
+    /* --- Scroll Reveal Animations --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    /* --- Responsive Design --- */
+    @media (max-width: 900px) {
+      .hero-wrapper {
+        flex-direction: column-reverse;
+        text-align: center;
+        margin-top: 2rem;
+      }
+      .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .profile-pic {
+        max-width: 250px;
+        margin-bottom: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav { flex-direction: column; padding: 1.2rem; gap: 1rem; }
+      .nav-links { gap: 1.5rem; }
+      section { padding: 4rem 5%; }
+      .theme-switcher { bottom: 1rem; right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="bubbles-container"></div>
+
+  <div class="theme-switcher">
+    <button class="theme-btn color-violet" onclick="changeAccent('default')" title="Violet"></button>
+    <button class="theme-btn color-emerald" onclick="changeAccent('theme-emerald')" title="Emerald"></button>
+    <button class="theme-btn color-rose" onclick="changeAccent('theme-rose')" title="Rose"></button>
+    <button class="theme-btn color-amber" onclick="changeAccent('theme-amber')" title="Amber"></button>
+    
+    <div class="switcher-divider"></div>
+    
+    <button class="toggle-mode-btn" onclick="toggleLightMode()" title="Toggle Dark/White Mode">🌓</button>
+  </div>
+
+  <nav>
+    <div class="logo">Welcome to my Profile.</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#showcase">Showcase</a>
+      <a href="#visuals">Visuals</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="hero-wrapper reveal active">
+      <div class="hero-text">
+        <h1>Hi, I'm Aditya Ranjan.<br>I build <span>digital experiences.</span></h1>
+        <p class="subtitle">A creative B.VOC Retail and logistics management (RLM) student focusing on providing best services possible regarding growth of your company.</p>
+        <a href="#work" class="btn">View My Work</a>
+      </div>
+
+      <div class="hero-image reveal delay-1 active">
+        <img src="IMG_202604102_263.webp" alt="My Profile Picture" class="profile-pic">
+      </div>
+    </div>
+  </header>
+
+  <section id="work">
+    <h2 class="reveal">Selected Projects</h2>
+    <div class="grid">
+      <div class="card reveal delay-1">
+        <h3>My current academic projects</h3>
+        <span >  Price ---> $25</span>
+        
+        </p>
+      </div>
+      <div class="card reveal delay-2">
+        <h3>Neon Social</h3>
+        <p>A conceptual platform focusing on real-time interactions with heavy use of WebGL and fluid animations.
+        <span>  price ---> 45$ </span>
+        
+        </p>
+      </div>
+      <div class="card reveal delay-3">
+        <h3>Fintech service</h3>
+        <p>I can provide best info about mutual funds , stock market and cryptocurrency.</p>
+        <span>Price --->10$ </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase">
+    <h2 class="reveal">Project Showcase</h2>
+    <div class="sc-toolbar reveal">
+      <div class="sc-chips" id="scChips"></div>
+      <div class="sc-tools">
+        <input type="search" class="sc-search" id="scSearch" placeholder="Search projects..." aria-label="Search projects">
+        <button class="sc-add-btn" id="scAddBtn" type="button">+ Add project</button>
+      </div>
+    </div>
+    <div class="sc-grid" id="scGrid"></div>
+  </section>
+
+  <!-- Project viewer -->
+  <div class="sc-modal" id="scModal" aria-hidden="true">
+    <div class="sc-dialog" role="dialog" aria-modal="true" aria-label="Project viewer">
+      <button class="sc-close" id="scClose" aria-label="Close">✕</button>
+      <button class="sc-nav prev" id="scPrev" aria-label="Previous project">‹</button>
+      <button class="sc-nav next" id="scNext" aria-label="Next project">›</button>
+      <div class="sc-stage" id="scStage"></div>
+      <div class="sc-info" id="scInfo"></div>
+    </div>
+  </div>
+
+  <!-- Quick add (this browser session only) -->
+  <div class="sc-modal" id="scAddModal" aria-hidden="true">
+    <div class="sc-dialog" style="max-width: 560px;">
+      <button class="sc-close" id="scAddClose" aria-label="Close">✕</button>
+      <form class="sc-form" id="scAddForm">
+        <h3>Add a project</h3>
+        <small>Great for showing something live in an interview. It lasts until you refresh the page. To keep it permanently, add it to the PROJECTS list in the code.</small>
+        <input type="text" id="addTitle" placeholder="Project title" required>
+        <input type="text" id="addCat" placeholder="Category (e.g. Academic, Fintech, Design)" list="scCatList" required>
+        <datalist id="scCatList"></datalist>
+        <textarea id="addDesc" rows="3" placeholder="Short description"></textarea>
+        <input type="file" id="addFile" accept="image/*,application/pdf,video/*" required>
+        <button type="submit" class="btn">Add to showcase</button>
+      </form>
+    </div>
+  </div>
+
+  <section id="visuals">
+    <h2 class="reveal">Qualifications & Life</h2>
+    <div class="gallery-grid">
+      <img src="xms.jpg" alt="Workspace" class="reveal delay-1">
+      <h3> 10th qualificatons</h3>
+      <img src="xii.jpg" alt="Coding" class="reveal delay-2">
+      <h3>12th qualification</h3>
+      
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Team" class="reveal delay-3">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Laptop" class="reveal delay-1">
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="reveal">Behind the Code</h2>
+    <div class="card reveal" style="max-width: 800px; margin: 0 auto;">
+      <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+        I bridge the gap between design and engineering. My goal is to create interfaces that don't just work smoothly, but feel great to use.
+      </p>
+      <p>
+        When I'm not coding, I'm usually exploring photography, tweaking color palettes, or reading up on the latest frontend frameworks.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact" style="align-items: center; text-align: center;">
+    <h2 class="reveal">Let's create together</h2>
+    <p class="subtitle reveal delay-1" style="margin: 0 auto 1rem auto;">Currently available for freelance opportunities. Drop me a line below!</p>
+    
+    <div class="formspree-container reveal delay-2">
+      <form action="https://formspree.io/f/xdajzvjk" method="POST">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Aditya Ranjan" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="_replyto" placeholder="aditya@gmail.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell me about your amazing project ideas..." required></textarea>
+        </div>
+        
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 AWESOME Lazzy Portfolio. Handcrafted with HTML, CSS, and Vanilla JS.</p>
+  </footer>
+
+  <script>
+    // 1. Dual Engine Custom Switcher Logic
+    function changeAccent(themeName) {
+      document.body.classList.remove('theme-emerald', 'theme-rose', 'theme-amber');
+      if (themeName !== 'default') {
+        document.body.classList.add(themeName);
+      }
+    }
+
+    function toggleLightMode() {
+      document.body.classList.toggle('theme-light');
+    }
+
+    // 2. Ambient Particles / Bubble Generation Engine
+    function createBubbles() {
+      const container = document.getElementById('bubbles-container');
+      const bubbleCount = 15;
+
+      for (let i = 0; i < bubbleCount; i++) {
+        let bubble = document.createElement('div');
+        bubble.classList.add('bubble');
+        
+        let size = Math.random() * 150 + 50; 
+        let leftPos = Math.random() * 100; 
+        let duration = Math.random() * 10 + 10; 
+        let delay = Math.random() * 10; 
+
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        bubble.style.left = `${leftPos}%`;
+        bubble.style.animationDuration = `${duration}s`;
+        bubble.style.animationDelay = `${delay}s`;
+
+        container.appendChild(bubble);
+      }
+    }
+
+    // ============================================================
+    // PROJECT SHOWCASE
+    // HOW TO ADD A PROJECT (permanent):
+    //   1. Put your file in a folder called "projects" next to index.html
+    //   2. Copy one line below, change the details. Save. Done.
+    //
+    // type: "image" | "pdf" | "video" | "youtube" | "link"
+    //   image   -> file: "projects/my-poster.jpg"
+    //   pdf     -> file: "projects/report.pdf"  (add thumb: "projects/report-cover.jpg" for a nice cover)
+    //   video   -> file: "projects/demo.mp4"
+    //   youtube -> file: "https://youtu.be/XXXXXXXXXXX"
+    //   link    -> file: "https://your-live-site.com"
+    // category: any name you like. Filter buttons are created automatically.
+    // link (optional): extra button, e.g. GitHub or live demo.
+    // ============================================================
+    const PROJECTS = [
+      {
+        title: "Retail Store Layout Study",
+        category: "Academic",
+        type: "image",
+        file: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1200&q=80",
+        desc: "Sample entry: replace with your own project. Describe the problem, what you did, and the result in two or three lines.",
+        tags: ["Retail", "Research"],
+        year: "2026"
+      },
+      {
+        title: "Warehouse and Logistics Flow",
+        category: "Academic",
+        type: "image",
+        file: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80",
+        desc: "Sample entry: a logistics project showing how goods move from supplier to customer.",
+        tags: ["Logistics", "Supply Chain"],
+        year: "2026"
+      },
+      {
+        title: "Mutual Fund Comparison",
+        category: "Fintech",
+        type: "image",
+        file: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80",
+        desc: "Sample entry: a comparison of mutual funds by returns, risk and expense ratio.",
+        tags: ["Mutual Funds", "Analysis"],
+        year: "2026",
+        link: { label: "View source", url: "#" }
+      },
+      {
+        title: "Portfolio Website",
+        category: "Web",
+        type: "image",
+        file: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
+        desc: "Sample entry: this very site, built with plain HTML, CSS and JavaScript.",
+        tags: ["HTML", "CSS", "JavaScript"],
+        year: "2026"
+      }
+    ];
+
+    (function () {
+      const ICON = { image: '🖼️', pdf: '📄', video: '🎬', youtube: '▶️', link: '🔗' };
+      const LABEL = { image: 'Image', pdf: 'PDF', video: 'Video', youtube: 'Video', link: 'Website' };
+      let activeCat = 'All', query = '', current = [], idx = 0;
+
+      const $ = id => document.getElementById(id);
+      const grid = $('scGrid'), chips = $('scChips'), modal = $('scModal');
+      const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const ytId = u => { const m = String(u).match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/); return m ? m[1] : u; };
+      const thumbOf = p => p.thumb || (p.type === 'image' ? p.file : p.type === 'youtube' ? 'https://img.youtube.com/vi/' + ytId(p.file) + '/hqdefault.jpg' : '');
+
+      function renderChips() {
+        const cats = ['All', ...new Set(PROJECTS.map(p => p.category))];
+        chips.innerHTML = cats.map(c => {
+          const n = c === 'All' ? PROJECTS.length : PROJECTS.filter(p => p.category === c).length;
+          return '<button class="chip' + (c === activeCat ? ' active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '<span>' + n + '</span></button>';
+        }).join('');
+        $('scCatList').innerHTML = cats.filter(c => c !== 'All').map(c => '<option value="' + esc(c) + '">').join('');
+      }
+
+      function renderGrid() {
+        const q = query.trim().toLowerCase();
+        current = PROJECTS.filter(p =>
+          (activeCat === 'All' || p.category === activeCat) &&
+          (!q || [p.title, p.desc, p.category, (p.tags || []).join(' ')].join(' ').toLowerCase().includes(q))
+        );
+        if (!current.length) { grid.innerHTML = '<p class="sc-empty">No projects found here yet.</p>'; return; }
+        grid.innerHTML = current.map((p, i) => {
+          const t = thumbOf(p);
+          return '<article class="sc-card" tabindex="0" role="button" data-i="' + i + '" style="animation-delay:' + (i * 60) + 'ms">' +
+            '<div class="sc-thumb">' + (t ? '<img src="' + esc(t) + '" alt="' + esc(p.title) + '" loading="lazy">' : ICON[p.type] || '📁') +
+            '<span class="sc-badge">' + esc(p.category) + '</span><span class="sc-type" title="' + LABEL[p.type] + '">' + (ICON[p.type] || '📁') + '</span></div>' +
+            '<div class="sc-body"><h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p>' +
+            '<div class="sc-tags">' + (p.tags || []).map(t => '<span>' + esc(t) + '</span>').join('') + '</div></div></article>';
+        }).join('');
+      }
+
+      function stageFor(p) {
+        const f = esc(p.file);
+        if (p.type === 'image') return '<img src="' + f + '" alt="' + esc(p.title) + '">';
+        if (p.type === 'pdf') return '<iframe src="' + f + '#toolbar=1&view=FitH" title="' + esc(p.title) + '"></iframe>';
+        if (p.type === 'video') return '<video src="' + f + '" controls playsinline></video>';
+        if (p.type === 'youtube') return '<iframe src="https://www.youtube.com/embed/' + esc(ytId(p.file)) + '" allowfullscreen allow="accelerometer; encrypted-media; picture-in-picture"></iframe>';
+        return '<div class="sc-nolive">' + (ICON[p.type] || '📁') + '</div>';
+      }
+
+      function openAt(i) {
+        idx = (i + current.length) % current.length;
+        const p = current[idx];
+        $('scStage').innerHTML = stageFor(p);
+        const actions = [];
+        if (p.type === 'pdf' || p.type === 'link' || p.type === 'image' || p.type === 'video')
+          actions.push('<a class="btn" href="' + esc(p.file) + '" target="_blank" rel="noopener">' + (p.type === 'link' ? 'Visit website' : 'Open full size') + '</a>');
+        if (p.link && p.link.url) actions.push('<a class="btn" href="' + esc(p.link.url) + '" target="_blank" rel="noopener">' + esc(p.link.label || 'Open link') + '</a>');
+        $('scInfo').innerHTML = '<h3>' + esc(p.title) + '</h3>' +
+          '<div class="sc-meta">' + esc(p.category) + ' · ' + LABEL[p.type] + (p.year ? ' · ' + esc(p.year) : '') + '</div>' +
+          '<p>' + esc(p.desc) + '</p><div class="sc-tags" style="padding-top:0">' + (p.tags || []).map(t => '<span>' + esc(t) + '</span>').join('') + '</div>' +
+          (actions.length ? '<div class="sc-actions">' + actions.join('') + '</div>' : '');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        const multi = current.length > 1;
+        $('scPrev').style.display = $('scNext').style.display = multi ? '' : 'none';
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        $('scStage').innerHTML = ''; // stops any playing video
+        document.body.style.overflow = '';
+      }
+
+      chips.addEventListener('click', e => {
+        const b = e.target.closest('.chip'); if (!b) return;
+        activeCat = b.dataset.cat; renderChips(); renderGrid();
+      });
+      $('scSearch').addEventListener('input', e => { query = e.target.value; renderGrid(); });
+      grid.addEventListener('click', e => { const c = e.target.closest('.sc-card'); if (c) openAt(+c.dataset.i); });
+      grid.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.sc-card'); if (c) { e.preventDefault(); openAt(+c.dataset.i); } }
+      });
+      $('scClose').addEventListener('click', closeModal);
+      $('scPrev').addEventListener('click', () => openAt(idx - 1));
+      $('scNext').addEventListener('click', () => openAt(idx + 1));
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+      // Quick add (session only)
+      const addModal = $('scAddModal');
+      const closeAdd = () => { addModal.classList.remove('open'); addModal.setAttribute('aria-hidden', 'true'); };
+      $('scAddBtn').addEventListener('click', () => { addModal.classList.add('open'); addModal.setAttribute('aria-hidden', 'false'); });
+      $('scAddClose').addEventListener('click', closeAdd);
+      addModal.addEventListener('click', e => { if (e.target === addModal) closeAdd(); });
+      $('scAddForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const file = $('addFile').files[0]; if (!file) return;
+        const type = file.type.startsWith('image/') ? 'image' : file.type === 'application/pdf' ? 'pdf' : file.type.startsWith('video/') ? 'video' : 'link';
+        PROJECTS.unshift({
+          title: $('addTitle').value.trim(),
+          category: $('addCat').value.trim() || 'Other',
+          type, file: URL.createObjectURL(file),
+          desc: $('addDesc').value.trim(),
+          tags: [], year: String(new Date().getFullYear())
+        });
+        e.target.reset(); closeAdd();
+        activeCat = 'All'; query = ''; $('scSearch').value = '';
+        renderChips(); renderGrid();
+        document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeModal(); closeAdd(); }
+        if (modal.classList.contains('open') && current.length > 1) {
+          if (e.key === 'ArrowLeft') openAt(idx - 1);
+          if (e.key === 'ArrowRight') openAt(idx + 1);
+        }
+      });
+
+      renderChips();
+      renderGrid();
+    })();
+
+    // 3. Native Intersection Observer Animation Hook
+    document.addEventListener("DOMContentLoaded", () => {
+      createBubbles(); 
+
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
+      });
+
+      reveals.forEach(reveal => {
+        observer.observe(reveal);
+      });
+    });
+  </script>
+
+</body>
+</html>
